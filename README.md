@@ -60,3 +60,18 @@ Project write-ups, coursework and skill groups fold into tap-to-open dropdowns, 
 - The `<script type="application/ld+json">` block in `index.html` tells Google your name, school and LinkedIn/GitHub. Update it if those change.
 - **`404.html`** is shown for any mistyped URL. It uses the same styles and the visitor's palette.
 - On laptops the headshot shows large beside your intro; on phones it's the small one next to your name. For a sharper laptop photo, replace `images/parker.jpg` with a larger version (at least ~650 px wide).
+
+## Live app links and 3D models
+
+- **Live app buttons:** give a project link `primary: true` (e.g. `{ label: "Open the app", url: "https://…", primary: true }`). Primary links show as a filled button right under the project summary; other links stay at the bottom of the card.
+- **Rotatable CAD:** put `.stl` files in `/models` and add a `models` list to an image entry. The image then shows a "Rotate in 3D" badge and opens a 3D viewer (drag to rotate, scroll or pinch to zoom, double-click to reset). With several models, chips let visitors switch parts:
+
+  ```js
+  { src: "images/render.webp", alt: "…", caption: "…",
+    models: [
+      { label: "Final", src: "models/final.stl", yaw: 215, pitch: 18, note: "Optional caption for this part" },
+      { label: "v1", src: "models/v1.stl" },
+    ] }
+  ```
+
+  `yaw`/`pitch` (degrees) set the starting camera angle. Files are assumed Z-up, like most CAD exports. The viewer is `viewer3d.js` (no libraries).
