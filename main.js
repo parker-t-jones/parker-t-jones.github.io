@@ -786,6 +786,7 @@
   }
   function closeTerm() {
     if (term.hidden) return;
+    setTermSize(null);
     term.classList.remove("open");
     termBtn.setAttribute("aria-expanded", "false");
     setTimeout(() => { if (!term.classList.contains("open")) term.hidden = true; }, reduceMotion ? 0 : 220);
@@ -794,6 +795,25 @@
   termBtn.addEventListener("click", () => (term.hidden ? openTerm() : closeTerm()));
   $("term-hint").addEventListener("click", openTerm);
   $("term-close").addEventListener("click", closeTerm);
+
+  // macOS-style window dots: red closes, yellow minimizes to the title bar, green maximizes
+  const dotMin = $("term-dot-min"), dotMax = $("term-dot-max");
+  function setTermSize(mode) {
+    term.classList.toggle("is-min", mode === "min");
+    term.classList.toggle("is-max", mode === "max");
+    dotMin.setAttribute("aria-label", mode === "min" ? "Restore terminal" : "Minimize terminal");
+    dotMin.title = mode === "min" ? "Restore" : "Minimize";
+    dotMax.setAttribute("aria-label", mode === "max" ? "Restore terminal size" : "Maximize terminal");
+    dotMax.title = mode === "max" ? "Restore size" : "Maximize";
+    if (mode !== "min" && !term.hidden) { body.scrollTop = body.scrollHeight; input.focus({ preventScroll: true }); }
+  }
+  $("term-dot-close").addEventListener("click", closeTerm);
+  dotMin.addEventListener("click", () => setTermSize(term.classList.contains("is-min") ? null : "min"));
+  dotMax.addEventListener("click", () => setTermSize(term.classList.contains("is-max") ? null : "max"));
+  // clicking the title bar of a minimized terminal brings it back
+  term.querySelector(".pane-bar").addEventListener("click", (ev) => {
+    if (term.classList.contains("is-min") && !ev.target.closest("button")) setTermSize(null);
+  });
   commands.exit = commands.logout = () => { print("logout"); setTimeout(closeTerm, 300); };
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape" && !term.hidden && !document.querySelector("dialog[open]")) return closeTerm();
