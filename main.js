@@ -32,6 +32,7 @@
   }
   const ARROW_L = "M10.3 2.3 4.6 8l5.7 5.7 1.4-1.4L7.4 8l4.3-4.3z";
   const ARROW_R = "M5.7 2.3 4.3 3.7 8.6 8l-4.3 4.3 1.4 1.4L11.4 8z";
+  const ROTATE_3D = "M8 2.5A5.5 5.5 0 1 0 13.4 9h-1.9A3.7 3.7 0 1 1 8 4.3h1.3L7.9 5.7l1.2 1.2L12.5 3.4 9.1 0 7.9 1.2l1.3 1.3z";
 
   const slug = (s) => s.toLowerCase().replace(/[“”"]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   const alias = (p) => p.cmd || slug(p.title).split("-").slice(0, 2).join("-");
@@ -123,11 +124,12 @@
       ? el("ul", { class: "stack", "aria-label": "Tools and technologies" }, p.stack.map((s) => el("li", { text: s })))
       : null;
   }
-  function links(p) {
-    const ls = (p.links || []).filter((l) => l && l.url);
+  function links(p, which) {
+    // which: "live" = only primary (live app) links, "rest" = the others, undefined = all
+    const ls = (p.links || []).filter((l) => l && l.url && (!which || (which === "live") === !!l.primary));
     return ls.length
-      ? el("div", { class: "proj-links" },
-          ls.map((l) => el("a", { class: "proj-link", href: l.url, target: "_blank", rel: "noopener" },
+      ? el("div", { class: "proj-links" + (which === "live" ? " proj-links-live" : "") },
+          ls.map((l) => el("a", { class: "proj-link" + (l.primary ? " is-primary" : ""), href: l.url, target: "_blank", rel: "noopener" },
             el("span", { class: "link-label" }, l.label || "link"),
             el("span", { class: "link-host" }, host(l.url)))))
       : null;
@@ -137,8 +139,9 @@
     return el("button", {
         type: "button", class: "img-open " + (cls || "") + (isPhone(p, img) ? " is-phone" : ""),
         "data-project": slug(p.title), "data-index": String(i),
-        "aria-label": "View image " + (i + 1) + " of " + images.length + ": " + (img.alt || p.title) },
-      el("img", { src: img.src, alt: img.alt || "", loading: "lazy", decoding: "async" }));
+        "aria-label": (img.models ? "Open rotatable 3D model " : "View image ") + (i + 1) + " of " + images.length + ": " + (img.alt || p.title) },
+      el("img", { src: img.src, alt: img.alt || "", loading: "lazy", decoding: "async" }),
+      img.models ? el("span", { class: "badge-3d", "aria-hidden": "true" }, svgIcon(ROTATE_3D, "badge-3d-icon"), el("span", { class: "badge-3d-text", text: "Rotate in 3D" })) : null);
   }
   function media(p, images) {
     if (!images.length) return null;
@@ -220,6 +223,7 @@
       p.role ? el("p", { class: "role", text: p.role }) : null,
       p.subtitle ? el("p", { class: "sub", text: p.subtitle }) : null,
       p.summary ? el("p", { class: "summary", text: p.summary }) : null,
+      links(p, "live"),
     ];
     const pane = el("article", { class: "pane feat reveal" + (m ? "" : " no-media"), id: slug(p.title), "data-tags": (p.tags || []).join("|") },
       el("div", { class: "pane-bar" },
@@ -230,9 +234,9 @@
       m
         ? el("div", { class: "pane-body" },
             el("div", { class: "feat-head" }, head), m,
-            el("div", { class: "feat-body" }, collapse(bulletBlock, stack(p), bullets.length), links(p)))
+            el("div", { class: "feat-body" }, collapse(bulletBlock, stack(p), bullets.length), links(p, "rest")))
         : el("div", { class: "pane-body" },
-            el("div", { class: "feat-head" }, head, links(p)),
+            el("div", { class: "feat-head" }, head, links(p, "rest")),
             el("div", { class: "feat-side" }, collapse(bulletBlock, stack(p), bullets.length))));
     $("work-list").append(pane);
   });
@@ -285,9 +289,23 @@
   const prev = el("button", { type: "button", class: "viewer-nav", "aria-label": "Previous image" }, svgIcon(ARROW_L, "nav-icon"));
   const next = el("button", { type: "button", class: "viewer-nav", "aria-label": "Next image" }, svgIcon(ARROW_R, "nav-icon"));
   const close = el("button", { type: "button", class: "viewer-close" }, "close [esc]");
+  // 3D model stage (used when an image entry has `models`)
+  const mStage = el("div", { class: "model3d-stage" });
+  const mStatus = el("p", { class: "model3d-status", "aria-live": "polite" });
+  const mChips = el("div", { class: "model3d-chips", role: "group", "aria-label": "Choose a part" });
+  const mHint = el("p", { class: "model3d-hint", text: "Drag to rotate · scroll or pinch to zoom · double-click to reset" });
+  const mHost = el("div", { class: "model3d", hidden: "" }, mStage, mStatus, mChips, mHint);
+  let m3d = null;
   const viewer = el("dialog", { class: "viewer", "aria-label": "Image viewer" },
     el("div", { class: "viewer-top" }, el("p", { class: "viewer-title" }, vTitle, "  ", vCount), close),
-    el("div", { class: "viewer-stage" }, prev, el("figure", { class: "viewer-fig" }, vImg, vCap), next));
+    el("div", { class: "viewer-stage" }, prev, el("figure", { class: "viewer-fig" }, vImg, mHost, vCap), next));
+  function showModel(set, k) {
+    const mdl = set[k];
+    mChips.querySelectorAll("button").forEach((b, n) => b.setAttribute("aria-pressed", String(n === k)));
+    if (m3d) m3d.show(mdl.src, { yaw: mdl.yaw, pitch: mdl.pitch, label: "3D model: " + mdl.label });
+    if (mdl.note) { vCap.textContent = mdl.note; vCap.hidden = false; }
+  }
+  function stop3d() { if (m3d) { m3d.destroy(); m3d = null; } mHost.hidden = true; vImg.hidden = false; }
   document.body.append(viewer);
   let current = null, idx = 0;
   function show(i) {
@@ -297,6 +315,20 @@
     vImg.src = img.src; vImg.alt = img.alt || "";
     vImg.classList.toggle("is-phone", isPhone(current.project, img));
     vCap.textContent = img.caption || ""; vCap.hidden = !img.caption;
+    if (img.models && window.Model3D && window.Model3D.supported) {
+      vImg.hidden = true; mHost.hidden = false;
+      if (!m3d) m3d = window.Model3D.create(mStage, {
+        onState: (st) => { mStatus.textContent = st === "loading" ? "Loading 3D model…" : st === "error" ? "Couldn't load the 3D model." : ""; },
+      });
+      mChips.textContent = "";
+      img.models.forEach((mdl, k) => {
+        const b = el("button", { type: "button", class: "model3d-chip", "aria-pressed": "false", text: mdl.label });
+        b.addEventListener("click", () => showModel(img.models, k));
+        mChips.append(b);
+      });
+      mChips.hidden = img.models.length < 2;
+      showModel(img.models, 0);
+    } else stop3d();
     vTitle.textContent = "~/projects/" + alias(current.project);
     vCount.textContent = n > 1 ? "[" + (idx + 1) + "/" + n + "]" : "";
     prev.hidden = next.hidden = n < 2;
@@ -313,6 +345,7 @@
   prev.addEventListener("click", () => show(idx - 1));
   next.addEventListener("click", () => show(idx + 1));
   close.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("close", stop3d);
   viewer.addEventListener("click", (ev) => {
     if (ev.target === viewer || ev.target.classList.contains("viewer-stage")) viewer.close();
   });
@@ -321,7 +354,7 @@
     if (ev.key === "ArrowRight") { ev.preventDefault(); show(idx + 1); }
   });
   let tx = null;
-  viewer.addEventListener("touchstart", (ev) => { tx = ev.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener("touchstart", (ev) => { tx = ev.target.closest(".model3d") ? null : ev.touches[0].clientX; }, { passive: true });
   viewer.addEventListener("touchend", (ev) => {
     if (tx === null) return;
     const dx = ev.changedTouches[0].clientX - tx;

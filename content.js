@@ -113,8 +113,11 @@ const SITE = {
       ],
       stack: ["TypeScript", "React Native (Expo)", "Node.js", "Supabase", "Vercel", "Cloudflare"],
       links: [
+        { label: "Open the web app", url: "https://app.pivot-sports.app", primary: true },
+        { label: "Website", url: "https://pivot-sports.app" },
+        { label: "App Store", url: "https://apps.apple.com/us/app/pivot-fantasy-picks-live/id6817977071" },
         { label: "Code on GitHub", url: "https://github.com/parker-t-jones/pivot" },
-        { label: "Marketing site code", url: "https://github.com/parker-t-jones/pivot-sports-site" },
+        { label: "Website code", url: "https://github.com/parker-t-jones/pivot-sports-site" },
       ],
       images: [
         { src: "images/pivot-web-home.webp", alt: "Pivot web app home: the week's games by kickoff window, the top game, and the user's picks", caption: "Web app: the week's slate, the game that matters most, and your picks" },
@@ -137,7 +140,7 @@ const SITE = {
         "A Time-of-Flight sensing system that warns lift operators before a collision, built by a team of four across mechanical, hardware and software.",
       bullets: [
         "Design the sensor mounts in Fusion 360 through four iterations, from a single-sensor holder to 1×3 and 2×3 angled ToF modules and the full sensor module shown at the expo.",
-        "Design an adjustable laser line mount through four versions; the latest attaches to the lift's front plate.",
+        "Design an adjustable laser line mount through four versions: v1 to v3 mount parallel to the lift's sides, and v4 moves it onto the front plate, perpendicular to the sides.",
         "Develop a haptic wristband alert so operators are warned without having to hear an alarm over jobsite noise, integrating a Seeed XIAO nRF52840 Sense (BLE), Adafruit DRV2605L haptic driver, 10mm coin LRA motor, and GME12864-11 OLED on dev boards.",
         "Write the wristband's Arduino C++ firmware and test its Bluetooth link and LRA vibration.",
         "Perform hardware bring-up and debugging with oscilloscope and multimeter, plus circuit prototyping and soldering, working hands-on with the ESP32-S3, I2C and VL53L8CX ToF sensors.",
@@ -149,10 +152,22 @@ const SITE = {
         { label: "Team repo on GitHub", url: "https://github.com/piersonjones704/Scissor-Lift-Project" },
       ],
       images: [
-        { src: "images/scissor-cad-sensor-module.webp", alt: "CAD render of the full sensor module shown at the expo: a curved 2x3 ToF sensor faceplate on an enclosure with a carry handle", caption: "Full sensor module (CAD), shown at the expo" },
+        { src: "images/scissor-cad-sensor-module.webp", alt: "CAD render of the full sensor module shown at the expo: a curved 2x3 ToF sensor faceplate on an enclosure with a carry handle", caption: "Full sensor module (CAD), shown at the expo",
+        models: [
+          { label: "Full module (expo)", src: "models/scissor-full-module.stl", yaw: 215, pitch: 18 },
+          { label: "2×3 ToF module", src: "models/scissor-six-face.stl", yaw: 215, pitch: 18 },
+          { label: "1×3 ToF module", src: "models/scissor-three-face.stl", yaw: 215, pitch: 18 },
+          { label: "Single-sensor holder", src: "models/scissor-sensor-holder.stl", yaw: 35, pitch: 28 },
+        ] },
         { src: "images/scissor-cad-mount-evolution.webp", alt: "Four CAD renders of the sensor mount iterations: single-sensor holder, 1x3 ToF module, 2x3 ToF module, and the full sensor module", caption: "Sensor mount iterations: single holder, 1×3 module, 2×3 module, full module" },
-        { src: "images/scissor-cad-laser-mount-v4.webp", alt: "CAD render of the version 4 laser line mount assembly with slotted, graduated adjustment plates and knurled knobs", caption: "Laser line mount v4: adjustable, attaches to the lift's front plate" },
-        { src: "images/scissor-cad-laser-evolution.webp", alt: "Four CAD renders of the laser line mount versions 1 through 4", caption: "Laser line mount versions 1–4" },
+        { src: "images/scissor-cad-laser-mount-v4.webp", alt: "CAD render of the version 4 laser line mount assembly with slotted, graduated adjustment plates and knurled knobs", caption: "Laser line mount v4: adjustable, mounts on the lift's front plate, perpendicular to the sides",
+        models: [
+          { label: "v4 · front mount", src: "models/scissor-laser-v4-asm.stl", yaw: 35, pitch: 24, note: "Laser line mount v4: mounts on the lift's front plate, perpendicular to the sides." },
+          { label: "v3 · side mount", src: "models/scissor-laser-v3-asm.stl", yaw: 35, pitch: 30, note: "Laser line mount v3: mounts parallel to the lift's sides." },
+          { label: "v2 · side mount", src: "models/scissor-laser-v2.stl", yaw: 35, pitch: 32, note: "Laser line mount v2: mounts parallel to the lift's sides." },
+          { label: "v1 · side mount", src: "models/scissor-laser-v1.stl", yaw: 35, pitch: 32, note: "Laser line mount v1: mounts parallel to the lift's sides." },
+        ] },
+        { src: "images/scissor-cad-laser-evolution.webp", alt: "Four CAD renders of the laser line mount versions 1 through 4: v1 to v3 side mounts parallel to the lift's sides, v4 a front mount perpendicular to the sides", caption: "Laser line mount v1–v4: v1–v3 mount parallel to the lift's sides; v4 mounts on the front, perpendicular to them" },
         { src: "images/haptic-pcb-3d.webp", alt: "3D render of the haptic wristband PCB with the Seeed XIAO nRF52840 module, DRV2605L haptic driver, slide power switch, I2C header and LRA motor pads", caption: "Haptic wristband PCB: 3D render" },
         { src: "images/haptic-pcb-top.webp", alt: "Top copper layer of the haptic wristband PCB showing BAT+, 3V3, SDA, SCL and LRA traces", caption: "Top copper layer: power, I2C and LRA motor traces" },
         { src: "images/haptic-pcb-bottom.webp", alt: "Bottom copper layer of the haptic wristband PCB showing the ground pour and I2C routing", caption: "Bottom copper layer: ground pour and I2C routing" },
@@ -192,6 +207,7 @@ const SITE = {
       ],
       stack: ["React", "Tailwind CSS", "Vite", "Supabase", "Vercel"],
       links: [
+        { label: "Open the app", url: "https://workouttracker-peach-sigma.vercel.app/", primary: true },
         { label: "Code on GitHub", url: "https://github.com/parker-t-jones/WorkoutTracker" },
       ],
       images: [],

@@ -663,3 +663,44 @@ body, .topbar, .pane.feat, .log-entry, .edu-card, .yaml-row, .listing, .fact, .b
 }
 /* solid viewer backdrop so transparent CAD renders don't show the page behind them */
 .viewer[open] { background: rgba(10, 11, 13, 0.97); }
+
+/* ---------- Primary project links (live apps) ---------- */
+.proj-link.is-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.proj-link.is-primary::after { color: inherit; }
+.proj-link.is-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+/* ---------- "Rotate in 3D" badge on CAD images ---------- */
+.badge-3d {
+  position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px 5px 8px; border-radius: 999px; pointer-events: none;
+  background: rgba(17, 18, 20, 0.78); color: #fff; font: 600 12.5px/1 var(--sans);
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px);
+}
+.badge-3d-icon { width: 14px; height: 14px; }
+.img-open:hover .badge-3d { background: var(--accent); color: var(--accent-ink); }
+.thumb .badge-3d { left: 4px; bottom: 4px; padding: 3px; }
+.thumb .badge-3d-text { display: none; }
+.thumb .badge-3d-icon { width: 11px; height: 11px; }
+.swipe-img { position: relative; }
+
+/* ---------- 3D model stage inside the viewer ---------- */
+.model3d { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(1100px, 100%); height: 100%; min-height: 0; }
+.model3d-stage { position: relative; flex: 1; width: 100%; min-height: 280px; height: calc(100vh - 230px);
+  border-radius: 12px; background: radial-gradient(120% 90% at 30% 15%, #2a2d33 0%, #15171a 70%); }
+.model3d-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; border-radius: 12px; }
+.model3d-canvas:active { cursor: grabbing; }
+.model3d-status { position: absolute; margin: 0; color: #c9ccd1; font-size: 14px; pointer-events: none; }
+.model3d-status:empty { display: none; }
+.model3d-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.model3d-chip { font: 600 13px var(--sans); color: #e6e7e9; background: #1d2024; border: 1px solid #3a3e45; border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+.model3d-chip:hover { border-color: var(--term-gold); color: var(--term-gold); }
+.model3d-chip[aria-pressed="true"] { background: var(--term-gold); border-color: var(--term-gold); color: #111214; }
+.model3d-hint { margin: 0; font-size: 12.5px; color: #9096a0; }
+@media (max-width: 560px) {
+  .model3d-stage { height: calc(100vh - 290px); }
+  .model3d-hint { text-align: center; }
+}
+.model3d { position: relative; }
+.model3d-status { top: 40%; left: 0; right: 0; text-align: center; }
+.proj-links-live { margin-top: 16px; }
+.proj-links-live .proj-link { padding: 8px 16px; font-size: 0.95rem; }
