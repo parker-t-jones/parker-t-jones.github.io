@@ -789,11 +789,11 @@
     });
     const dotEls = shots.length > 1 ? shots.map((x, i) => {
       const d = el("button", { type: "button", class: "dot", "aria-label": "Show image " + (i + 1) + " of " + shots.length });
-      d.addEventListener("click", () => { show(i); restart(); });
+      d.addEventListener("click", () => { showSlide(i); restart(); });
       dots.append(d);
       return d;
     }) : [];
-    function show(i) {
+    function showSlide(i) {
       cur = (i + slides.length) % slides.length;
       slides.forEach((s2, n) => { s2.el.classList.toggle("on", n === cur); s2.el.tabIndex = n === cur ? 0 : -1; });
       dotEls.forEach((d, n) => d.setAttribute("aria-current", String(n === cur)));
@@ -808,7 +808,7 @@
     }
     function restart() {
       clearInterval(timer);
-      if (!reduceMotion && slides.length > 1) timer = setInterval(() => show(cur + 1), 5000);
+      if (!reduceMotion && slides.length > 1) timer = setInterval(() => showSlide(cur + 1), 5000);
     }
     // swipe left/right on phones (and drag with a mouse) to change images
     let sx = null, sy = null;
@@ -817,13 +817,13 @@
       if (sx === null) return;
       const dx = ev.clientX - sx, dy = ev.clientY - sy;
       sx = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; show(cur + (dx < 0 ? 1 : -1)); restart(); setTimeout(() => { swiped = false; }, 50); }
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; showSlide(cur + (dx < 0 ? 1 : -1)); restart(); setTimeout(() => { swiped = false; }, 50); }
     });
     frame.addEventListener("pointercancel", () => { sx = null; });
     $("showcase").addEventListener("mouseenter", () => clearInterval(timer));
     $("showcase").addEventListener("mouseleave", restart);
     $("showcase").addEventListener("focusin", () => clearInterval(timer));
-    show(0); restart();
+    showSlide(0); restart();
   }
 
   /* ---------- Phone-only dropdowns ---------- */

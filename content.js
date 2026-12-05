@@ -48,6 +48,7 @@ const SITE = {
   // Mark tall phone screenshots with kind: "phone". Use [] to hide the showcase.
   showcase: [
     { src: "images/haptic-pcb-3d.webp", alt: "3D render of the haptic wristband PCB", caption: "Haptic wristband PCB for the Skanska scissor-lift project", project: "Scissor-Lift Object Detection System" },
+    { src: "images/scissor-cad-sensor-module.webp", alt: "CAD render of the scissor-lift sensor module", caption: "Scissor-lift sensor module I designed in CAD", project: "Scissor-Lift Object Detection System" },
     { src: "images/pivot-web-home.webp", alt: "Pivot web app home screen", caption: "Pivot: the week's games and the one that matters most", project: "Pivot" },
     { src: "images/pivot-ios-board.webp", kind: "phone", alt: "Pivot iOS board screen", caption: "Pivot on iOS, built with React Native (Expo)", project: "Pivot" },
     { src: "images/pivot-web-watchlist.webp", alt: "Pivot watchlist table", caption: "Pivot: every player, bet and pool, with where to watch", project: "Pivot" },
@@ -135,7 +136,8 @@ const SITE = {
       summary:
         "A Time-of-Flight sensing system that warns lift operators before a collision, built by a team of four across mechanical, hardware and software.",
       bullets: [
-        "Design the sensor-integration mechanical layout in Fusion 360.",
+        "Design the sensor mounts in Fusion 360 through four iterations, from a single-sensor holder to 1×3 and 2×3 angled ToF modules and the full sensor module shown at the expo.",
+        "Design an adjustable laser line mount through four versions; the latest attaches to the lift's front plate.",
         "Develop a haptic wristband alert so operators are warned without having to hear an alarm over jobsite noise, integrating a Seeed XIAO nRF52840 Sense (BLE), Adafruit DRV2605L haptic driver, 10mm coin LRA motor, and GME12864-11 OLED on dev boards.",
         "Write the wristband's Arduino C++ firmware and test its Bluetooth link and LRA vibration.",
         "Perform hardware bring-up and debugging with oscilloscope and multimeter, plus circuit prototyping and soldering, working hands-on with the ESP32-S3, I2C and VL53L8CX ToF sensors.",
@@ -147,6 +149,10 @@ const SITE = {
         { label: "Team repo on GitHub", url: "https://github.com/piersonjones704/Scissor-Lift-Project" },
       ],
       images: [
+        { src: "images/scissor-cad-sensor-module.webp", alt: "CAD render of the full sensor module shown at the expo: a curved 2x3 ToF sensor faceplate on an enclosure with a carry handle", caption: "Full sensor module (CAD), shown at the expo" },
+        { src: "images/scissor-cad-mount-evolution.webp", alt: "Four CAD renders of the sensor mount iterations: single-sensor holder, 1x3 ToF module, 2x3 ToF module, and the full sensor module", caption: "Sensor mount iterations: single holder, 1×3 module, 2×3 module, full module" },
+        { src: "images/scissor-cad-laser-mount-v4.webp", alt: "CAD render of the version 4 laser line mount assembly with slotted, graduated adjustment plates and knurled knobs", caption: "Laser line mount v4: adjustable, attaches to the lift's front plate" },
+        { src: "images/scissor-cad-laser-evolution.webp", alt: "Four CAD renders of the laser line mount versions 1 through 4", caption: "Laser line mount versions 1–4" },
         { src: "images/haptic-pcb-3d.webp", alt: "3D render of the haptic wristband PCB with the Seeed XIAO nRF52840 module, DRV2605L haptic driver, slide power switch, I2C header and LRA motor pads", caption: "Haptic wristband PCB: 3D render" },
         { src: "images/haptic-pcb-top.webp", alt: "Top copper layer of the haptic wristband PCB showing BAT+, 3V3, SDA, SCL and LRA traces", caption: "Top copper layer: power, I2C and LRA motor traces" },
         { src: "images/haptic-pcb-bottom.webp", alt: "Bottom copper layer of the haptic wristband PCB showing the ground pour and I2C routing", caption: "Bottom copper layer: ground pour and I2C routing" },
