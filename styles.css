@@ -255,10 +255,28 @@ main, .footer-inner, .topbar-inner { width: 100%; max-width: var(--max); margin:
 .pane-bar .pane-hint { margin-left: auto; }
 .term-close { width: 26px; height: 26px; padding: 0; border: 1px solid var(--term-line); border-radius: 6px; background: transparent; color: var(--term-text); cursor: pointer; font-size: 12px; }
 .term-close:hover { border-color: var(--term-gold); color: var(--term-gold); }
-.dots { display: inline-flex; gap: 6px; }
-.dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
-.dots i:nth-child(2) { background: #febc2e; }
-.dots i:nth-child(3) { background: #28c840; }
+.dots { display: inline-flex; gap: 7px; }
+.dot-btn {
+  position: relative; display: grid; place-items: center; width: 13px; height: 13px; padding: 0; cursor: pointer;
+  border: 0; border-radius: 50%; background: #ff5f57; color: rgba(60, 10, 5, 0.85);
+  font: 700 11px/1 var(--sans);
+}
+.dot-btn::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; } /* bigger hit area */
+.dot-btn span { opacity: 0; transition: opacity .12s; margin-top: -1px; }
+.dots:hover .dot-btn span, .dot-btn:focus-visible span { opacity: 1; }
+.dot-min { background: #febc2e; color: rgba(90, 55, 0, 0.85); }
+.dot-max { background: #28c840; color: rgba(0, 60, 10, 0.85); }
+.dot-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* minimized: just the title bar */
+.console.is-min .console-body, .console.is-min .chips { display: none; }
+.console.is-min .pane-bar { cursor: pointer; border-bottom: 0; }
+/* maximized: a big window */
+.console.is-max { width: min(1100px, calc(100vw - 40px)); }
+.console.is-max .console-body { height: min(72vh, calc(100vh - 170px)); font-size: 14px; }
+@media (max-width: 760px) {
+  .console.is-max { width: 100%; }
+  .console.is-max .console-body { height: calc(100vh - 170px); }
+}
 .console-body { padding: 14px 16px 10px; height: min(340px, 50vh); overflow-y: auto; font-size: 13px; line-height: 1.6; cursor: text; }
 .boot { list-style: none; margin: 0; padding: 0; }
 .boot li { white-space: pre-wrap; animation: line-in 0.01s both; animation-delay: calc(var(--i) * 110ms + 150ms); }

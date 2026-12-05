@@ -180,7 +180,11 @@
 <!-- serial console: boot log + a working prompt -->
   <aside class="console" id="console" aria-label="Interactive terminal" hidden>
     <div class="pane-bar">
-      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="dots" role="group" aria-label="Window controls">
+        <button type="button" class="dot-btn dot-close" id="term-dot-close" aria-label="Close terminal" title="Close"><span aria-hidden="true">×</span></button>
+        <button type="button" class="dot-btn dot-min" id="term-dot-min" aria-label="Minimize terminal" title="Minimize"><span aria-hidden="true">−</span></button>
+        <button type="button" class="dot-btn dot-max" id="term-dot-max" aria-label="Maximize terminal" title="Maximize"><span aria-hidden="true">+</span></button>
+      </span>
       <span>parker@duke: ~</span>
       <span class="pane-hint">try <kbd>help</kbd></span>
       <button type="button" class="term-close" id="term-close" aria-label="Close terminal">✕</button>
