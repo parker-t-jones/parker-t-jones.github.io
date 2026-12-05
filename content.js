@@ -113,7 +113,7 @@ const SITE = {
       ],
       stack: ["TypeScript", "React Native (Expo)", "Node.js", "Supabase", "Vercel", "Cloudflare"],
       links: [
-        { label: "Open the web app", url: "https://app.pivot-sports.app", primary: true },
+        { label: "Try the live demo", url: "https://app.pivot-sports.app/demo", primary: true },
         { label: "Website", url: "https://pivot-sports.app" },
         { label: "App Store", url: "https://apps.apple.com/us/app/pivot-fantasy-picks-live/id6817977071" },
         { label: "Code on GitHub", url: "https://github.com/parker-t-jones/pivot" },
