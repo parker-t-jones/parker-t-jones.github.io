@@ -47,6 +47,7 @@ const SITE = {
   //   { src: "images/wristband.jpg", alt: "...", caption: "...", project: "Scissor-Lift Object Detection System" },
   // Mark tall phone screenshots with kind: "phone". Use [] to hide the showcase.
   showcase: [
+    { src: "images/haptic-pcb-3d.webp", alt: "3D render of the haptic wristband PCB", caption: "Haptic wristband PCB for the Skanska scissor-lift project", project: "Scissor-Lift Object Detection System" },
     { src: "images/pivot-web-home.webp", alt: "Pivot web app home screen", caption: "Pivot: the week's games and the one that matters most", project: "Pivot" },
     { src: "images/pivot-ios-board.webp", kind: "phone", alt: "Pivot iOS board screen", caption: "Pivot on iOS, built with React Native (Expo)", project: "Pivot" },
     { src: "images/pivot-web-watchlist.webp", alt: "Pivot watchlist table", caption: "Pivot: every player, bet and pool, with where to watch", project: "Pivot" },
@@ -138,14 +139,18 @@ const SITE = {
         "Develop a haptic wristband alert so operators are warned without having to hear an alarm over jobsite noise, integrating a Seeed XIAO nRF52840 Sense (BLE), Adafruit DRV2605L haptic driver, 10mm coin LRA motor, and GME12864-11 OLED on dev boards.",
         "Write the wristband's Arduino C++ firmware and test its Bluetooth link and LRA vibration.",
         "Perform hardware bring-up and debugging with oscilloscope and multimeter, plus circuit prototyping and soldering, working hands-on with the ESP32-S3, I2C and VL53L8CX ToF sensors.",
-        "Plan a custom KiCad PCB to consolidate the wristband's components (in progress).",
+        "Design a custom two-layer PCB that consolidates the wristband onto one board: the XIAO nRF52840 module, DRV2605L haptic driver, LRA motor pads, battery input with a slide power switch, and an I2C header for the display.",
         "Work with the client across multiple semesters, from problem scoping through hardware prototyping.",
       ],
       stack: ["ESP32-S3", "nRF52840 (BLE)", "VL53L8CX ToF", "DRV2605L", "Arduino C++", "I2C", "Fusion 360", "KiCad"],
       links: [
         { label: "Team repo on GitHub", url: "https://github.com/piersonjones704/Scissor-Lift-Project" },
       ],
-      images: [],
+      images: [
+        { src: "images/haptic-pcb-3d.webp", alt: "3D render of the haptic wristband PCB with the Seeed XIAO nRF52840 module, DRV2605L haptic driver, slide power switch, I2C header and LRA motor pads", caption: "Haptic wristband PCB: 3D render" },
+        { src: "images/haptic-pcb-top.webp", alt: "Top copper layer of the haptic wristband PCB showing BAT+, 3V3, SDA, SCL and LRA traces", caption: "Top copper layer: power, I2C and LRA motor traces" },
+        { src: "images/haptic-pcb-bottom.webp", alt: "Bottom copper layer of the haptic wristband PCB showing the ground pour and I2C routing", caption: "Bottom copper layer: ground pour and I2C routing" },
+      ],
     },
     {
       title: "Duke Robotics Club, AUV Team",
