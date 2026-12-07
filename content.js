@@ -207,7 +207,7 @@ const SITE = {
       ],
       stack: ["React", "Tailwind CSS", "Vite", "Supabase", "Vercel"],
       links: [
-        { label: "Open the app", url: "https://workouttracker-peach-sigma.vercel.app/", primary: true },
+        { label: "Open the app", url: "https://workouttracker-peach-sigma.vercel.app/?demo=1", primary: true },
         { label: "Code on GitHub", url: "https://github.com/parker-t-jones/WorkoutTracker" },
       ],
       images: [],
