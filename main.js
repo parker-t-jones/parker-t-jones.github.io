@@ -293,15 +293,51 @@
   const mStage = el("div", { class: "model3d-stage" });
   const mStatus = el("p", { class: "model3d-status", "aria-live": "polite" });
   const mChips = el("div", { class: "model3d-chips", role: "group", "aria-label": "Choose a part" });
-  const mHint = el("p", { class: "model3d-hint", text: "Drag to rotate · scroll or pinch to zoom · double-click to reset" });
-  const mHost = el("div", { class: "model3d", hidden: "" }, mStage, mStatus, mChips, mHint);
-  let m3d = null;
+  const mHint = el("p", { class: "model3d-hint" });
+  // tools: explode slider, section cut, selected-part readout
+  const mExplode = el("input", { type: "range", min: "0", max: "100", value: "0", class: "m3d-range", "aria-label": "Explode parts" });
+  const mExplodeRow = el("label", { class: "m3d-tool" }, el("span", { class: "m3d-tool-name", text: "Explode" }), mExplode);
+  const mSection = el("input", { type: "range", min: "0", max: "100", value: "100", class: "m3d-range", "aria-label": "Section cut position" });
+  const mAxes = el("span", { class: "m3d-axes", role: "group", "aria-label": "Cut direction" },
+    ["X", "Y", "Z"].map((a, k) => el("button", { type: "button", class: "m3d-axis", "data-axis": String(k), "aria-pressed": String(k === 0), text: a })));
+  const mSectionRow = el("div", { class: "m3d-tool" }, el("span", { class: "m3d-tool-name", text: "Section" }), mSection, mAxes);
+  const mPart = el("p", { class: "m3d-part", "aria-live": "polite" });
+  const mIsolate = el("button", { type: "button", class: "m3d-btn", "aria-pressed": "false", text: "Show only this part" });
+  const mReset = el("button", { type: "button", class: "m3d-btn", text: "Reset view" });
+  const mTools = el("div", { class: "m3d-tools" }, mExplodeRow, mSectionRow,
+    el("div", { class: "m3d-partrow" }, mPart, mIsolate, mReset));
+  const mHost = el("div", { class: "model3d", hidden: "" }, mStage, mStatus, mChips, mTools, mHint);
+  let m3d = null, mParts = 0, mPartNames = null, mAxis = 0;
+  mExplode.addEventListener("input", () => { if (m3d) m3d.setExplode(+mExplode.value / 100); });
+  mSection.addEventListener("input", () => { if (m3d) m3d.setSection(+mSection.value / 100, mAxis); });
+  mAxes.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".m3d-axis");
+    if (!b) return;
+    mAxis = +b.dataset.axis;
+    mAxes.querySelectorAll(".m3d-axis").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    if (+mSection.value >= 100) mSection.value = "50"; // picking an axis turns the cut on
+    if (m3d) m3d.setSection(+mSection.value / 100, mAxis);
+  });
+  mIsolate.addEventListener("click", () => { if (m3d) m3d.isolate(mIsolate.getAttribute("aria-pressed") !== "true"); });
+  mReset.addEventListener("click", () => { if (m3d) m3d.reset(); mSection.value = "100"; });
+  function partName(i) {
+    return (mPartNames && mPartNames[i]) || "Part " + (i + 1) + " of " + mParts;
+  }
+  function onPartSelect(i, isolated) {
+    mIsolate.hidden = i < 0;
+    mIsolate.setAttribute("aria-pressed", String(!!isolated));
+    mIsolate.textContent = isolated ? "Show all parts" : "Show only this part";
+    mPart.textContent = mParts < 2 ? "Single part · use Section to see inside"
+      : i < 0 ? mParts + " parts · click one to select it" : partName(i) + (isolated ? " (shown alone)" : "");
+  }
   const viewer = el("dialog", { class: "viewer", "aria-label": "Image viewer" },
     el("div", { class: "viewer-top" }, el("p", { class: "viewer-title" }, vTitle, "  ", vCount), close),
     el("div", { class: "viewer-stage" }, prev, el("figure", { class: "viewer-fig" }, vImg, mHost, vCap), next));
   function showModel(set, k) {
     const mdl = set[k];
     mChips.querySelectorAll("button").forEach((b, n) => b.setAttribute("aria-pressed", String(n === k)));
+    mPartNames = mdl.parts || null;
+    mSection.value = "100"; mExplode.value = "0";
     if (m3d) m3d.show(mdl.src, { yaw: mdl.yaw, pitch: mdl.pitch, label: "3D model: " + mdl.label });
     if (mdl.note) { vCap.textContent = mdl.note; vCap.hidden = false; }
   }
@@ -318,7 +354,19 @@
     if (img.models && window.Model3D && window.Model3D.supported) {
       vImg.hidden = true; mHost.hidden = false;
       if (!m3d) m3d = window.Model3D.create(mStage, {
-        onState: (st) => { mStatus.textContent = st === "loading" ? "Loading 3D model…" : st === "error" ? "Couldn't load the 3D model." : ""; },
+        onState: (st, info) => {
+          mStatus.textContent = st === "loading" ? "Loading 3D model…" : st === "error" ? "Couldn't load the 3D model." : "";
+          if (st === "ready") {
+            mParts = info.parts;
+            mExplodeRow.hidden = mParts < 2;
+            mHint.textContent = mParts > 1
+              ? "Drag to rotate · scroll or pinch to zoom · click a part to select it, double-click to show it alone"
+              : "Drag to rotate · scroll or pinch to zoom · double-click to reset";
+            onPartSelect(-1, false);
+          }
+        },
+        onSelect: onPartSelect,
+        onExplode: (v) => { mExplode.value = String(Math.round(v * 100)); },
       });
       mChips.textContent = "";
       img.models.forEach((mdl, k) => {
