@@ -74,4 +74,4 @@ Project write-ups, coursework and skill groups fold into tap-to-open dropdowns, 
     ] }
   ```
 
-  `yaw`/`pitch` (degrees) set the starting camera angle. Files are assumed Z-up, like most CAD exports. The viewer is `viewer3d.js` (no libraries).
+  `yaw`/`pitch` (degrees) set the starting camera angle. STLs that contain several separate bodies are split automatically: the viewer adds an **Explode** slider (and plays a short explode animation when opened), and visitors can click a part to highlight it or double-click to show it alone. Parts are numbered largest first; to show real names, add `parts: ["Base plate", "Knob", …]` to that model in the same order. Every model also gets a **Section** slider with X/Y/Z buttons that slices it open (cut faces show in orange). Files are assumed Z-up, like most CAD exports. The viewer is `viewer3d.js` (no libraries).

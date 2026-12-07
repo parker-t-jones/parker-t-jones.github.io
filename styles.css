@@ -722,3 +722,27 @@ body, .topbar, .pane.feat, .log-entry, .edu-card, .yaml-row, .listing, .fact, .b
 .model3d-status { top: 40%; left: 0; right: 0; text-align: center; }
 .proj-links-live { margin-top: 16px; }
 .proj-links-live .proj-link { padding: 8px 16px; font-size: 0.95rem; }
+
+/* ---------- 3D viewer tools: explode, section cut, part selection ---------- */
+.model3d-stage { height: calc(100vh - 320px); }
+.m3d-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px; width: 100%; max-width: 900px; }
+.m3d-tool { display: inline-flex; align-items: center; gap: 10px; color: #c9ccd1; font-size: 13px; }
+.m3d-tool[hidden] { display: none; }
+.m3d-tool-name { font-weight: 600; min-width: 4.2em; }
+.m3d-range { width: 150px; accent-color: var(--term-gold); cursor: pointer; }
+.m3d-axes { display: inline-flex; border: 1px solid #3a3e45; border-radius: 999px; overflow: hidden; }
+.m3d-axis { font: 600 12px var(--mono); padding: 4px 9px; color: #c9ccd1; background: transparent; border: 0; cursor: pointer; }
+.m3d-axis + .m3d-axis { border-left: 1px solid #3a3e45; }
+.m3d-axis[aria-pressed="true"] { background: var(--term-gold); color: #111214; }
+.m3d-partrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; width: 100%; }
+.m3d-part { margin: 0; color: #e6e7e9; font-size: 13.5px; font-weight: 600; }
+.m3d-btn { font: 600 12.5px var(--sans); color: #e6e7e9; background: #1d2024; border: 1px solid #3a3e45; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.m3d-btn:hover, .m3d-btn[aria-pressed="true"] { border-color: var(--term-gold); color: var(--term-gold); }
+.m3d-btn[hidden] { display: none; }
+@media (max-width: 560px) {
+  .model3d-stage { height: calc(100vh - 390px); min-height: 260px; }
+  .m3d-tools { gap: 6px 14px; }
+  .m3d-range { width: 120px; }
+  .m3d-tool-name { min-width: 0; }
+  .model3d-chip { padding: 5px 10px; font-size: 12px; }
+}
